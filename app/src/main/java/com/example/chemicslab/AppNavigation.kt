@@ -42,6 +42,7 @@ private val teacherTab = TopLevelTab(Routes.TEACHER, "Teacher", Icons.Default.Pe
 fun AppNavigation() {
     val navController = rememberNavController()
 
+
     // Temporary in-memory flag; becomes a DataStore preference in a later lab.
     var teacherMode by rememberSaveable { mutableStateOf(false) }
 
