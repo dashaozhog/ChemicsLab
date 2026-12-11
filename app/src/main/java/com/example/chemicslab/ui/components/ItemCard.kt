@@ -1,6 +1,7 @@
 package com.example.chemicslab.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,7 +22,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.chemicslab.ui.theme.AppTheme
+import com.example.chemicslab.ui.theme.ChemicsLabTheme
+import com.example.chemicslab.ui.components.LightDarkPreviews
 
+
+
+/** Experiment card for the catalog: first letter marker, title, short description, optional label (e.g. subject/grade). */
 @Composable
 fun ItemCard(
     title: String,
@@ -74,6 +81,22 @@ fun ItemCard(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.tertiary
                 )
+            }
+        }
+    }
+}
+
+@LightDarkPreviews
+@Composable
+private fun ItemCardPreview() {
+    ChemicsLabTheme {
+        Surface {
+            Column(
+                modifier = Modifier.padding(AppTheme.spacing.m),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.s)
+            ) {
+                ItemCard(title = "Acid-base titration", subtitle = "Find the concentration of an acid.", caption = "Chemistry", onClick = {})
+                ItemCard(title = "A very long experiment title that must be cut with an ellipsis", subtitle = "Short text", onClick = {})
             }
         }
     }

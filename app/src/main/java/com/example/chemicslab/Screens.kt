@@ -73,27 +73,6 @@ fun OnboardingScreen(onStart: () -> Unit) {
 // ---------- Top-level: Experiments ----------
 
 @Composable
-fun CatalogScreen(onExperimentClick: (Int) -> Unit) {
-    StubScaffold("Experiment Catalog") {
-        Text("A real list with filters will appear in lab No. 3")
-        Spacer(Modifier.height(16.dp))
-        Button(onClick = { onExperimentClick(1) }) { Text("Titration (id = 1)") }
-        Button(onClick = { onExperimentClick(2) }) { Text("Pendulum (id = 2)") }
-        Button(onClick = { onExperimentClick(3) }) { Text("Ohm's law (id = 3)") }
-    }
-}
-
-@Composable
-fun ExperimentDetailScreen(experimentId: Int, onStartSetup: () -> Unit, onBack: () -> Unit) {
-    StubScaffold("Experiment Detail", onBack) {
-        Text("Experiment details with id = $experimentId")
-        Spacer(Modifier.height(16.dp))
-        Button(onClick = onStartSetup) { Text("Set up experiment") }
-        Button(onClick = onBack) { Text("Back") }
-    }
-}
-
-@Composable
 fun SetupScreen(experimentId: Int, onRun: () -> Unit, onBack: () -> Unit) {
     StubScaffold("Setup", onBack) {
         Text("Parameters and reagents for experiment id = $experimentId")
@@ -192,7 +171,7 @@ fun SettingsScreen(
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
     StubScaffold("About / Help", onBack) {
-        Text("Virtual Lab v0.1")
+        Text("Chemics Lab v0.1")
         Button(onClick = onBack) { Text("Back") }
     }
 }

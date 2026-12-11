@@ -3,7 +3,6 @@ package com.example.chemicslab.navigation
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Person
@@ -27,13 +26,16 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.chemicslab.navigation.Routes
+import com.example.chemicslab.data.findItemById
+import com.example.chemicslab.data.sampleItems
 import com.example.chemicslab.ui.*
 
 private data class TopLevelTab(val route: String, val label: String, val icon: ImageVector)
 
 private val studentTabs = listOf(
     TopLevelTab(Routes.CATALOG, "Experiments", Icons.Default.Home),
-    TopLevelTab(Routes.JOURNAL, "Journal", Icons.AutoMirrored.Filled.List),
+    TopLevelTab(Routes.JOURNAL, "Journal", Icons.Default.List),
     TopLevelTab(Routes.SETTINGS, "Settings", Icons.Default.Settings),
 )
 private val teacherTab = TopLevelTab(Routes.TEACHER, "Teacher", Icons.Default.Person)
@@ -41,7 +43,6 @@ private val teacherTab = TopLevelTab(Routes.TEACHER, "Teacher", Icons.Default.Pe
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
-
 
     // Temporary in-memory flag; becomes a DataStore preference in a later lab.
     var teacherMode by rememberSaveable { mutableStateOf(false) }
@@ -89,7 +90,10 @@ fun AppNavigation() {
 
             // ----- Experiments tab -----
             composable(Routes.CATALOG) {
-                CatalogScreen(onExperimentClick = { id -> navController.navigate(Routes.detail(id)) })
+                CatalogScreen(
+                    allItems = sampleItems,
+                    onItemClick = { id -> navController.navigate(Routes.detail(id)) }
+                )
             }
             composable(
                 route = Routes.DETAIL,
@@ -97,9 +101,9 @@ fun AppNavigation() {
             ) { backStackEntry ->
                 val id = backStackEntry.arguments?.getInt("id") ?: 0
                 ExperimentDetailScreen(
-                    experimentId = id,
-                    onStartSetup = { navController.navigate(Routes.setup(id)) },
-                    onBack = { navController.popBackStack() }
+                    item = findItemById(id),
+                    onNavigateBack = { navController.popBackStack() },
+                    onStartSetup = { navController.navigate(Routes.setup(id)) }
                 )
             }
             composable(
