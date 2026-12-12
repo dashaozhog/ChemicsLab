@@ -1,6 +1,8 @@
 package com.example.chemicslab.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -17,7 +19,9 @@ import com.example.chemicslab.ui.theme.ChemicsLabTheme
 @Composable
 fun EmptyState(
     modifier: Modifier = Modifier,
-    message: String
+    message: String,
+    actionText: String? = null,
+    onAction: (() -> Unit)? = null
 ) {
     Box(
         modifier = modifier
@@ -25,12 +29,20 @@ fun EmptyState(
             .padding(AppTheme.spacing.l),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.m)
+        ) {
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            if (actionText != null && onAction != null) {
+                SecondaryButton(text = actionText, onClick = onAction)
+            }
+        }
     }
 }
 

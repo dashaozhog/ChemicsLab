@@ -1,9 +1,12 @@
 package com.example.chemicslab.domain.repository
 
 import com.example.chemicslab.domain.model.Experiment
+import kotlinx.coroutines.flow.Flow
 
-/** Contract owned by the domain layer. Only what the use case needs right now. */
+/** Contract owned by the domain layer. */
 interface ExperimentRepository {
-    suspend fun getExperiments(): List<Experiment>
-    // getExperimentById, saveAttempt, etc. are added in later labs, only when needed
+    fun observeExperiments(): Flow<List<Experiment>>
+    fun observeExperiment(id: Int): Flow<Experiment?>
+    suspend fun addExperiment(experiment: Experiment)
+    suspend fun setFavorite(id: Int, favorite: Boolean)
 }

@@ -10,5 +10,6 @@ data class Experiment(
     val difficulty: Difficulty,
     val description: String,
     val equipment: List<String>,
-    val safetyNote: String
+    val safetyNote: String,
+    val isFavorite: Boolean = false
 )

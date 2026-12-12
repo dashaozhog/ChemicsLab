@@ -26,9 +26,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.chemicslab.navigation.Routes
-import com.example.chemicslab.data.findItemById
-import com.example.chemicslab.data.sampleItems
+import com.example.chemicslab.presentation.add.AddExperimentRoute
+import com.example.chemicslab.presentation.details.ExperimentDetailRoute
+import com.example.chemicslab.presentation.list.CatalogRoute
 import com.example.chemicslab.ui.*
 
 private data class TopLevelTab(val route: String, val label: String, val icon: ImageVector)
@@ -90,9 +90,15 @@ fun AppNavigation() {
 
             // ----- Experiments tab -----
             composable(Routes.CATALOG) {
-                CatalogScreen(
-                    allItems = sampleItems,
-                    onItemClick = { id -> navController.navigate(Routes.detail(id)) }
+                CatalogRoute(
+                    onItemClick = { id -> navController.navigate(Routes.detail(id)) },
+                    onAddClick = { navController.navigate(Routes.ADD) }
+                )
+            }
+            composable(Routes.ADD) {
+                AddExperimentRoute(
+                    onSaved = { navController.popBackStack() },
+                    onNavigateBack = { navController.popBackStack() }
                 )
             }
             composable(
@@ -100,10 +106,9 @@ fun AppNavigation() {
                 arguments = listOf(navArgument("id") { type = NavType.IntType })
             ) { backStackEntry ->
                 val id = backStackEntry.arguments?.getInt("id") ?: 0
-                ExperimentDetailScreen(
-                    item = findItemById(id),
+                ExperimentDetailRoute(
                     onNavigateBack = { navController.popBackStack() },
-                    onStartSetup = { navController.navigate(Routes.setup(id)) }
+                    onStartSetup = { experimentId -> navController.navigate(Routes.setup(experimentId)) }
                 )
             }
             composable(

@@ -18,6 +18,7 @@ object Routes {
     const val ATTEMPT = "attempt/{id}"
 
     // Flow destinations without arguments
+    const val ADD = "add"
     const val EDITOR = "teacher/editor"
     const val RULES = "teacher/rules"
     const val RESULTS = "teacher/results"

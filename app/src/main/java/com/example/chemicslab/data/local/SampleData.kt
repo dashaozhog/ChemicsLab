@@ -1,10 +1,10 @@
-package com.example.chemicslab.data
+package com.example.chemicslab.data.local
 
 import com.example.chemicslab.domain.model.Difficulty
 import com.example.chemicslab.domain.model.Experiment
 import com.example.chemicslab.domain.model.Subject
 
-/** Local in-memory source. Moves to ViewModel/Repository in lab No. 4 and to Room in lab No. 5. */
+/** Local in-memory source. Replaced by Room in lab No. 5. */
 val sampleItems: List<Experiment> = listOf(
     Experiment(
         1, "Acid-base titration", Subject.CHEMISTRY, 10, 30, Difficulty.HARD,
@@ -55,5 +55,3 @@ val sampleItems: List<Experiment> = listOf(
         "Do not look directly at the light source."
     )
 )
-
-fun findItemById(id: Int): Experiment? = sampleItems.find { it.id == id }

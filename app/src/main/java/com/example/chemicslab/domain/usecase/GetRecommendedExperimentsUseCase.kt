@@ -3,6 +3,7 @@ package com.example.chemicslab.domain.usecase
 import com.example.chemicslab.domain.model.Experiment
 import com.example.chemicslab.domain.model.Subject
 import com.example.chemicslab.domain.repository.ExperimentRepository
+import kotlinx.coroutines.flow.first
 
 /**
  * Returns experiments recommended for a student of the given grade.
@@ -28,7 +29,7 @@ class GetRecommendedExperimentsUseCase(
         }
         require(limit in 1..MAX_LIMIT) { "Limit must be from 1 to $MAX_LIMIT" }
 
-        return experimentRepository.getExperiments()
+        return experimentRepository.observeExperiments().first()
             .filter { it.grade <= studentGrade }                      // Rule 2
             .filter { subject == null || it.subject == subject }      // Rule 3
             .sortedWith(                                              // Rule 4
