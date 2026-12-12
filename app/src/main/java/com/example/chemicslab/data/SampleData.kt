@@ -1,5 +1,9 @@
 package com.example.chemicslab.data
 
+import com.example.chemicslab.domain.model.Difficulty
+import com.example.chemicslab.domain.model.Experiment
+import com.example.chemicslab.domain.model.Subject
+
 /** Local in-memory source. Moves to ViewModel/Repository in lab No. 4 and to Room in lab No. 5. */
 val sampleItems: List<Experiment> = listOf(
     Experiment(

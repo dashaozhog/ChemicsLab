@@ -24,7 +24,7 @@ import com.example.chemicslab.ui.components.AppTextField
 import com.example.chemicslab.ui.components.ItemCard
 import com.example.chemicslab.ui.theme.AppTheme
 import com.example.chemicslab.ui.theme.ChemicsLabTheme
-import com.example.chemicslab.data.Experiment
+import com.example.chemicslab.domain.model.Experiment
 import com.example.chemicslab.data.sampleItems
 import com.example.chemicslab.ui.components.AppTextField
 import com.example.chemicslab.ui.components.EmptyState

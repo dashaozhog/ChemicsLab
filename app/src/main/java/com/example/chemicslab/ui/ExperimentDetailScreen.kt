@@ -21,7 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.example.chemicslab.data.Experiment
+import com.example.chemicslab.domain.model.Experiment
 import com.example.chemicslab.data.sampleItems
 import com.example.chemicslab.ui.components.EmptyState
 import com.example.chemicslab.ui.components.InfoRow
