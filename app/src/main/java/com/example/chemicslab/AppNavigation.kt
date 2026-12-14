@@ -28,7 +28,10 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.chemicslab.presentation.add.AddExperimentRoute
 import com.example.chemicslab.presentation.details.ExperimentDetailRoute
+import com.example.chemicslab.presentation.journal.AttemptDetailRoute
+import com.example.chemicslab.presentation.journal.JournalRoute
 import com.example.chemicslab.presentation.list.CatalogRoute
+import com.example.chemicslab.presentation.simulation.SimulationRoute
 import com.example.chemicslab.ui.*
 
 private data class TopLevelTab(val route: String, val label: String, val icon: ImageVector)
@@ -125,25 +128,20 @@ fun AppNavigation() {
             composable(
                 route = Routes.SIMULATION,
                 arguments = listOf(navArgument("id") { type = NavType.IntType })
-            ) { backStackEntry ->
-                val id = backStackEntry.arguments?.getInt("id") ?: 0
-                SimulationScreen(
-                    experimentId = id,
-                    onFinish = {
-                        // Stub: the new attempt id is just id + 100.
-                        // Remove detail/setup/simulation from the stack, so Back from the
-                        // analysis goes to the Catalog.
-                        navController.navigate(Routes.attempt(id + 100)) {
+            ) {
+                SimulationRoute(
+                    onNavigateToAttempt = { attemptId ->
+                        navController.navigate(Routes.attempt(attemptId)) {
                             popUpTo(Routes.CATALOG)
                         }
                     },
-                    onBack = { navController.popBackStack() }
+                    onNavigateBack = { navController.popBackStack() }
                 )
             }
 
             // ----- Journal tab -----
             composable(Routes.JOURNAL) {
-                JournalScreen(onAttemptClick = { id -> navController.navigate(Routes.attempt(id)) })
+                JournalRoute(onAttemptClick = { id -> navController.navigate(Routes.attempt(id)) })
             }
 
             // ----- Shared by Experiments and Journal -----
@@ -152,9 +150,9 @@ fun AppNavigation() {
                 arguments = listOf(navArgument("id") { type = NavType.IntType })
             ) { backStackEntry ->
                 val id = backStackEntry.arguments?.getInt("id") ?: 0
-                AttemptDetailScreen(
+                AttemptDetailRoute(
                     attemptId = id,
-                    onRepeat = { navController.navigate(Routes.setup(id % 100)) },
+                    onRepeat = { experimentId -> navController.navigate(Routes.setup(experimentId)) },
                     onBack = { navController.popBackStack() }
                 )
             }

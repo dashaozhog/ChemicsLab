@@ -11,5 +11,6 @@ data class Experiment(
     val description: String,
     val equipment: List<String>,
     val safetyNote: String,
-    val isFavorite: Boolean = false
+    val isFavorite: Boolean = false,
+    val simulationTemplate: SimulationTemplate = SimulationTemplate.TITRATION
 )

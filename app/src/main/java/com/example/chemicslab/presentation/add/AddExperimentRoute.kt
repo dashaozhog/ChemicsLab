@@ -31,6 +31,7 @@ fun AddExperimentRoute(
         state = state,
         onTitleChange = viewModel::onTitleChange,
         onSubjectChange = viewModel::onSubjectChange,
+        onTemplateChange = viewModel::onTemplateChange,
         onGradeChange = viewModel::onGradeChange,
         onDurationChange = viewModel::onDurationChange,
         onDifficultyChange = viewModel::onDifficultyChange,

@@ -2,6 +2,7 @@ package com.example.chemicslab.domain.usecase
 
 import com.example.chemicslab.domain.model.Difficulty
 import com.example.chemicslab.domain.model.Experiment
+import com.example.chemicslab.domain.model.SimulationTemplate
 import com.example.chemicslab.domain.model.Subject
 import com.example.chemicslab.domain.repository.ExperimentRepository
 
@@ -16,7 +17,12 @@ class AddExperimentUseCase(
         difficulty: Difficulty = Difficulty.EASY,
         description: String = "Опис експерименту",
         equipment: List<String> = emptyList(),
-        safetyNote: String = ""
+        safetyNote: String = "",
+        simulationTemplate: SimulationTemplate = if (subject == Subject.PHYSICS) {
+            SimulationTemplate.OHMS_LAW
+        } else {
+            SimulationTemplate.TITRATION
+        }
     ) {
         val normalizedTitle = title.trim()
         require(normalizedTitle.length in 2..50) {
@@ -45,7 +51,8 @@ class AddExperimentUseCase(
                 difficulty = difficulty,
                 description = normalizedDescription,
                 equipment = normalizedEquipment,
-                safetyNote = normalizedSafety
+                safetyNote = normalizedSafety,
+                simulationTemplate = simulationTemplate
             )
         )
     }

@@ -1,5 +1,6 @@
 package com.example.chemicslab.presentation.add
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.chemicslab.domain.model.Difficulty
+import com.example.chemicslab.domain.model.SimulationTemplate
 import com.example.chemicslab.domain.model.Subject
 import com.example.chemicslab.ui.components.AppTextField
 import com.example.chemicslab.ui.components.LightDarkPreviews
@@ -35,6 +37,7 @@ fun AddExperimentScreen(
     state: AddExperimentUiState,
     onTitleChange: (String) -> Unit,
     onSubjectChange: (Subject) -> Unit,
+    onTemplateChange: (SimulationTemplate) -> Unit,
     onGradeChange: (String) -> Unit,
     onDurationChange: (String) -> Unit,
     onDifficultyChange: (Difficulty) -> Unit,
@@ -79,6 +82,23 @@ fun AddExperimentScreen(
                         selected = state.subject == subject,
                         onClick = { onSubjectChange(subject) },
                         label = { Text(subject.label) },
+                        enabled = !state.isSaving
+                    )
+                }
+            }
+
+            Text("Симулятор / шаблон", style = MaterialTheme.typography.labelLarge)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.s)
+            ) {
+                SimulationTemplate.entries.forEach { template ->
+                    FilterChip(
+                        selected = state.simulationTemplate == template,
+                        onClick = { onTemplateChange(template) },
+                        label = { Text(template.label) },
                         enabled = !state.isSaving
                     )
                 }
@@ -159,6 +179,7 @@ private fun AddExperimentDefaultPreview() {
             state = AddExperimentUiState(),
             onTitleChange = {},
             onSubjectChange = {},
+            onTemplateChange = {},
             onGradeChange = {},
             onDurationChange = {},
             onDifficultyChange = {},
@@ -182,6 +203,7 @@ private fun AddExperimentErrorPreview() {
             ),
             onTitleChange = {},
             onSubjectChange = {},
+            onTemplateChange = {},
             onGradeChange = {},
             onDurationChange = {},
             onDifficultyChange = {},
@@ -206,6 +228,7 @@ private fun AddExperimentSavingPreview() {
             ),
             onTitleChange = {},
             onSubjectChange = {},
+            onTemplateChange = {},
             onGradeChange = {},
             onDurationChange = {},
             onDifficultyChange = {},

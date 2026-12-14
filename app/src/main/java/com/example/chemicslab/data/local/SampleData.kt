@@ -2,6 +2,7 @@ package com.example.chemicslab.data.local
 
 import com.example.chemicslab.domain.model.Difficulty
 import com.example.chemicslab.domain.model.Experiment
+import com.example.chemicslab.domain.model.SimulationTemplate
 import com.example.chemicslab.domain.model.Subject
 
 /** Local in-memory source. Replaced by Room in lab No. 5. */
@@ -22,7 +23,8 @@ val sampleItems: List<Experiment> = listOf(
         3, "Reaction rate and temperature", Subject.CHEMISTRY, 9, 25, Difficulty.MEDIUM,
         "Measure how fast an effervescent tablet dissolves in cold, warm and hot water.",
         listOf("Beakers", "Thermometer", "Stopwatch", "Effervescent tablets"),
-        "Hot water can scald. Use tongs for hot beakers."
+        "Hot water can scald. Use tongs for hot beakers.",
+        simulationTemplate = SimulationTemplate.REACTION_RATE
     ),
     Experiment(
         4, "Neutralization with an indicator", Subject.CHEMISTRY, 9, 25, Difficulty.MEDIUM,
@@ -46,7 +48,8 @@ val sampleItems: List<Experiment> = listOf(
         7, "Ohm's law for a circuit section", Subject.PHYSICS, 8, 30, Difficulty.MEDIUM,
         "Study the relation between voltage, current and resistance with a rheostat.",
         listOf("Power supply", "Ammeter", "Voltmeter", "Resistor", "Rheostat"),
-        "Check the circuit with the teacher before switching on the power."
+        "Check the circuit with the teacher before switching on the power.",
+        simulationTemplate = SimulationTemplate.OHMS_LAW
     ),
     Experiment(
         8, "Focal length of a lens", Subject.PHYSICS, 11, 35, Difficulty.HARD,
