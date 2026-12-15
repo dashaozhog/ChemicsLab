@@ -34,7 +34,8 @@ fun ItemCard(
     subtitle: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    caption: String? = null
+    caption: String? = null,
+    trailingContent: (@Composable () -> Unit)? = null
 ) {
     ElevatedCard(
         onClick = onClick,
@@ -81,6 +82,10 @@ fun ItemCard(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.tertiary
                 )
+            }
+            if (trailingContent != null) {
+                Spacer(Modifier.width(AppTheme.spacing.xs))
+                trailingContent()
             }
         }
     }

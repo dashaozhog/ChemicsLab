@@ -8,4 +8,5 @@ import com.example.chemicslab.data.remote.dto.ExperimentDto
 interface ExperimentRemoteDataSource {
     suspend fun fetchExperiments(): List<ExperimentDto>
     suspend fun pushExperiment(item: ExperimentDto)
+    suspend fun deleteExperiment(remoteId: String)
 }

@@ -25,4 +25,9 @@ class FakeExperimentRepository(
             if (it.id == id) it.copy(isFavorite = favorite) else it
         }
     }
+
+    override suspend fun deleteExperiment(id: Int) {
+        experiments = experiments.filterNot { it.id == id }
+        saved.removeAll { it.id == id }
+    }
 }

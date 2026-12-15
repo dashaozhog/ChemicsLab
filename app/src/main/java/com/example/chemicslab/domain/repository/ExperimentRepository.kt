@@ -9,4 +9,5 @@ interface ExperimentRepository {
     fun observeExperiment(id: Int): Flow<Experiment?>
     suspend fun addExperiment(experiment: Experiment)
     suspend fun setFavorite(id: Int, favorite: Boolean)
+    suspend fun deleteExperiment(id: Int)
 }

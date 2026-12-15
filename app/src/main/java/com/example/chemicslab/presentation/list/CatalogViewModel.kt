@@ -3,7 +3,9 @@ package com.example.chemicslab.presentation.list
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.chemicslab.domain.model.Experiment
+import com.example.chemicslab.domain.usecase.DeleteExperimentUseCase
 import com.example.chemicslab.domain.usecase.ObserveExperimentsUseCase
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -22,7 +24,8 @@ sealed interface CatalogUiState {
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class CatalogViewModel(
-    private val observeExperiments: ObserveExperimentsUseCase
+    private val observeExperiments: ObserveExperimentsUseCase,
+    private val deleteExperiment: DeleteExperimentUseCase
 ) : ViewModel() {
 
     private val query = MutableStateFlow("")
@@ -52,5 +55,11 @@ class CatalogViewModel(
 
     fun onRetry() {
         reload.value++
+    }
+
+    fun onDeleteExperiment(id: Int) {
+        viewModelScope.launch {
+            deleteExperiment(id)
+        }
     }
 }

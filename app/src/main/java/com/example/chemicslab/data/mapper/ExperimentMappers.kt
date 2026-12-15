@@ -13,7 +13,7 @@ fun ExperimentDto.toEntity(
     existing: ExperimentEntity? = null,
     updatedAt: Long = System.currentTimeMillis(),
 ): ExperimentEntity = ExperimentEntity(
-    id = uuidToStableInt(id),
+    id = existing?.id ?: uuidToStableInt(id),
     remoteId = id,
     templateId = templateId ?: existing?.templateId,
     title = title?.takeIf { it.isNotBlank() } ?: "Без назви",
@@ -29,6 +29,7 @@ fun ExperimentDto.toEntity(
     isFavorite = existing?.isFavorite ?: false,
     updatedAt = updatedAt,
     syncStatus = SyncStatus.SYNCED,
+    ownerUserId = existing?.ownerUserId,
 )
 
 fun ExperimentEntity.toDomain(): Experiment {
@@ -69,6 +70,7 @@ fun Experiment.toEntity(
     updatedAt: Long,
     remoteId: String = deterministicUuid(id),
     templateId: String? = null,
+    ownerUserId: String? = null,
 ): ExperimentEntity = ExperimentEntity(
     id = id,
     remoteId = remoteId,
@@ -84,6 +86,7 @@ fun Experiment.toEntity(
     isFavorite = isFavorite,
     updatedAt = updatedAt,
     syncStatus = status,
+    ownerUserId = ownerUserId,
 )
 
 fun ExperimentDto.toDomain(): Experiment = toEntity().toDomain()

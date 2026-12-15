@@ -11,22 +11,30 @@ import com.example.chemicslab.App
 
 @Composable
 fun CatalogRoute(
+    isTeacherMode: Boolean,
     onItemClick: (Int) -> Unit,
     onAddClick: () -> Unit
 ) {
     val container = (LocalContext.current.applicationContext as App).container
     val viewModel: CatalogViewModel = viewModel(
         factory = viewModelFactory {
-            initializer { CatalogViewModel(container.observeExperiments) }
+            initializer {
+                CatalogViewModel(
+                    observeExperiments = container.observeExperiments,
+                    deleteExperiment = container.deleteExperiment
+                )
+            }
         }
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     CatalogScreen(
         state = state,
+        isTeacherMode = isTeacherMode,
         onQueryChange = viewModel::onQueryChange,
         onRetry = viewModel::onRetry,
         onItemClick = onItemClick,
-        onAddClick = onAddClick
+        onAddClick = onAddClick,
+        onDeleteExperiment = viewModel::onDeleteExperiment
     )
 }

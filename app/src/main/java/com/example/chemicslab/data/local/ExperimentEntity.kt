@@ -24,4 +24,5 @@ data class ExperimentEntity(
     val isFavorite: Boolean,
     val updatedAt: Long,
     val syncStatus: SyncStatus,
+    val ownerUserId: String? = null,
 )

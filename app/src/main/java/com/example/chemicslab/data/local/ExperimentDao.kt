@@ -16,6 +16,9 @@ interface ExperimentDao {
     @Query("SELECT * FROM experiments WHERE id = :id")
     suspend fun getById(id: Int): ExperimentEntity?
 
+    @Query("SELECT * FROM experiments WHERE remoteId = :remoteId LIMIT 1")
+    suspend fun getByRemoteId(remoteId: String): ExperimentEntity?
+
     @Query("SELECT * FROM experiments WHERE syncStatus = 'PENDING'")
     suspend fun getPending(): List<ExperimentEntity>
 
@@ -28,4 +31,7 @@ interface ExperimentDao {
     // Статус змінюється, лише якщо запис не редагували під час надсилання
     @Query("UPDATE experiments SET syncStatus = 'SYNCED' WHERE id = :id AND updatedAt = :updatedAt")
     suspend fun markSynced(id: Int, updatedAt: Long)
+
+    @Query("DELETE FROM experiments WHERE id = :id")
+    suspend fun deleteById(id: Int)
 }

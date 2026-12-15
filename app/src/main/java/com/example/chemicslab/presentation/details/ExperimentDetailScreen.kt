@@ -8,14 +8,21 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.example.chemicslab.domain.model.Difficulty
 import com.example.chemicslab.domain.model.Experiment
@@ -34,10 +41,14 @@ import com.example.chemicslab.ui.theme.ChemicsLabTheme
 @Composable
 fun ExperimentDetailScreen(
     state: ExperimentDetailUiState,
+    isTeacherMode: Boolean = false,
     onToggleFavorite: (Boolean) -> Unit,
+    onDelete: () -> Unit = {},
     onNavigateBack: () -> Unit,
     onStartSetup: (Int) -> Unit = {}
 ) {
+    var showDeleteDialog by remember { mutableStateOf(false) }
+
     val topBarTitle = when (state) {
         ExperimentDetailUiState.Loading -> "Loading..."
         ExperimentDetailUiState.NotFound -> "Not found"
@@ -52,6 +63,17 @@ fun ExperimentDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                actions = {
+                    if (isTeacherMode && state is ExperimentDetailUiState.Success) {
+                        IconButton(onClick = { showDeleteDialog = true }) {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = "Delete experiment",
+                                tint = MaterialTheme.colorScheme.error
+                            )
+                        }
                     }
                 }
             )
@@ -99,6 +121,29 @@ fun ExperimentDetailScreen(
                 }
             }
         }
+    }
+
+    if (showDeleteDialog && state is ExperimentDetailUiState.Success) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDialog = false },
+            title = { Text("Delete experiment?") },
+            text = { Text("Are you sure you want to delete \"${state.item.title}\"?") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDeleteDialog = false
+                        onDelete()
+                    }
+                ) {
+                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteDialog = false }) {
+                    Text("Cancel")
+                }
+            }
+        )
     }
 }
 

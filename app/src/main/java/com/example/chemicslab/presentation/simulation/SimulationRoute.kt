@@ -25,10 +25,16 @@ fun SimulationRoute(
                     titrationEngine = container.titrationEngine,
                     ohmsLawEngine = container.ohmsLawEngine,
                     reactionRateEngine = container.reactionRateEngine,
+                    densityEngine = container.densityEngine,
+                    statesOfMatterEngine = container.statesOfMatterEngine,
+                    ballisticsEngine = container.ballisticsEngine,
+                    missileInterceptEngine = container.missileInterceptEngine,
+                    inclinedPlaneEngine = container.inclinedPlaneEngine,
                     startExperiment = container.startExperiment,
                     performLabAction = container.performLabAction,
                     evaluateExperimentResult = container.evaluateExperimentResult,
                     saveExperimentProgress = container.saveExperimentProgress,
+                    completeClassTask = container.completeClassTask,
                 )
             }
         }

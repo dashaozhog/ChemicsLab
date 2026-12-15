@@ -11,6 +11,9 @@ interface AttemptDao {
     @Query("SELECT * FROM attempts ORDER BY completedAtMillis DESC")
     fun observeAll(): Flow<List<AttemptEntity>>
 
+    @Query("SELECT * FROM attempts WHERE userId = :userId ORDER BY completedAtMillis DESC")
+    fun observeByUser(userId: String): Flow<List<AttemptEntity>>
+
     @Query("SELECT * FROM attempts WHERE id = :id")
     fun observeById(id: Int): Flow<AttemptEntity?>
 

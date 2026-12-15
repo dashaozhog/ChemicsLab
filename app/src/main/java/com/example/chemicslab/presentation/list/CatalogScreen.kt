@@ -9,14 +9,23 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.example.chemicslab.domain.model.Difficulty
 import com.example.chemicslab.domain.model.Experiment
@@ -34,16 +43,22 @@ import com.example.chemicslab.ui.theme.ChemicsLabTheme
 @Composable
 fun CatalogScreen(
     state: CatalogUiState,
+    isTeacherMode: Boolean = false,
     onQueryChange: (String) -> Unit,
     onRetry: () -> Unit,
     onItemClick: (Int) -> Unit,
-    onAddClick: () -> Unit
+    onAddClick: () -> Unit,
+    onDeleteExperiment: (Int) -> Unit = {}
 ) {
+    var pendingDelete by remember { mutableStateOf<Experiment?>(null) }
+
     Scaffold(
         topBar = { TopAppBar(title = { Text("Experiment Catalog") }) },
         floatingActionButton = {
-            FloatingActionButton(onClick = onAddClick) {
-                Icon(Icons.Default.Add, contentDescription = "Add experiment")
+            if (isTeacherMode) {
+                FloatingActionButton(onClick = onAddClick) {
+                    Icon(Icons.Default.Add, contentDescription = "Add experiment")
+                }
             }
         }
     ) { innerPadding ->
@@ -81,7 +96,20 @@ fun CatalogScreen(
                                     title = item.title,
                                     subtitle = item.description,
                                     caption = if (item.isFavorite) "★ ${item.subject.label}" else item.subject.label,
-                                    onClick = { onItemClick(item.id) }
+                                    onClick = { onItemClick(item.id) },
+                                    trailingContent = if (isTeacherMode) {
+                                        {
+                                            IconButton(onClick = { pendingDelete = item }) {
+                                                Icon(
+                                                    imageVector = Icons.Default.Delete,
+                                                    contentDescription = "Delete experiment",
+                                                    tint = MaterialTheme.colorScheme.error
+                                                )
+                                            }
+                                        }
+                                    } else {
+                                        null
+                                    }
                                 )
                             }
                         }
@@ -89,6 +117,29 @@ fun CatalogScreen(
                 }
             }
         }
+    }
+
+    pendingDelete?.let { experiment ->
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text("Delete experiment?") },
+            text = { Text("Are you sure you want to delete \"${experiment.title}\"?") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onDeleteExperiment(experiment.id)
+                        pendingDelete = null
+                    }
+                ) {
+                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDelete = null }) {
+                    Text("Cancel")
+                }
+            }
+        )
     }
 }
 

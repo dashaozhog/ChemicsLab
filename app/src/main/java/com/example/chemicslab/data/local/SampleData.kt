@@ -56,5 +56,40 @@ val sampleItems: List<Experiment> = listOf(
         "Find the focal length of a converging lens by measuring image and object distances.",
         listOf("Converging lens", "Light source", "Screen", "Optical bench"),
         "Do not look directly at the light source."
+    ),
+    Experiment(
+        9, "Density & Buoyancy Lab", Subject.PHYSICS, 7, 25, Difficulty.MEDIUM,
+        "Explore Archimedes' principle by dropping blocks of different materials and custom densities into water and other liquids.",
+        listOf("Graduated water tank", "Material blocks", "Density scale"),
+        "Wipe up any spilled liquid immediately.",
+        simulationTemplate = SimulationTemplate.DENSITY
+    ),
+    Experiment(
+        10, "States of Matter & Pressure Chamber", Subject.PHYSICS, 8, 25, Difficulty.MEDIUM,
+        "Heat and cool H₂O molecules across Solid, Liquid, and Gas phases while compressing the chamber lid to observe pressure changes.",
+        listOf("Pressure chamber", "Movable piston lid", "Heater/Cooler plate", "Pressure gauge"),
+        "Do not exceed 10.0 atm chamber pressure to avoid a lid blowout.",
+        simulationTemplate = SimulationTemplate.STATES_OF_MATTER
+    ),
+    Experiment(
+        11, "Artillery & Rocket Trajectory (Drag)", Subject.PHYSICS, 10, 30, Difficulty.HARD,
+        "Compare ideal vacuum parabolas against real atmospheric exterior ballistics with quadratic air drag and headwind compensation.",
+        listOf("Launcher rail", "Anemometer", "Rangefinder", "Ballistic computer"),
+        "Verify elevation, wind speed, and downrange clearance before firing.",
+        simulationTemplate = SimulationTemplate.BALLISTICS
+    ),
+    Experiment(
+        12, "Ballistic Missile Interception (PN)", Subject.PHYSICS, 11, 30, Difficulty.HARD,
+        "Simulate kinetic hit-to-kill interception using Proportional Navigation (a_c = N · V_c · λ̇) against an incoming ballistic target.",
+        listOf("Tracking radar", "Interceptor booster", "PN guidance computer", "Telemetry HUD"),
+        "Intercept above 10 km minimum safe altitude with miss distance under 2 m.",
+        simulationTemplate = SimulationTemplate.MISSILE_INTERCEPT
+    ),
+    Experiment(
+        13, "Inclined Plane & Free-Body Diagram", Subject.PHYSICS, 9, 25, Difficulty.MEDIUM,
+        "Explore gravity, normal force, static vs. kinetic friction, and angled applied forces on a rotating ramp across planetary gravities.",
+        listOf("Adjustable ramp", "Force sensor", "Friction surfaces", "Protractor"),
+        "Keep clear of the lower ramp bumper when sliding heavy masses.",
+        simulationTemplate = SimulationTemplate.INCLINED_PLANE
     )
 )

@@ -45,14 +45,24 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.chemicslab.domain.simulation.BallisticsAction
+import com.example.chemicslab.domain.simulation.BallisticsState
+import com.example.chemicslab.domain.simulation.DensityAction
+import com.example.chemicslab.domain.simulation.DensityState
 import com.example.chemicslab.domain.simulation.EvaluationResult
+import com.example.chemicslab.domain.simulation.InclinedPlaneAction
+import com.example.chemicslab.domain.simulation.InclinedPlaneState
 import com.example.chemicslab.domain.simulation.Indicator
 import com.example.chemicslab.domain.simulation.LabAction
+import com.example.chemicslab.domain.simulation.MissileInterceptAction
+import com.example.chemicslab.domain.simulation.MissileInterceptState
 import com.example.chemicslab.domain.simulation.OhmsLawAction
 import com.example.chemicslab.domain.simulation.OhmsLawState
 import com.example.chemicslab.domain.simulation.ReactionRateAction
 import com.example.chemicslab.domain.simulation.ReactionRateState
 import com.example.chemicslab.domain.simulation.SolutionColor
+import com.example.chemicslab.domain.simulation.StatesOfMatterAction
+import com.example.chemicslab.domain.simulation.StatesOfMatterState
 import com.example.chemicslab.domain.simulation.TitrationAction
 import com.example.chemicslab.domain.simulation.TitrationState
 import androidx.compose.material3.Switch
@@ -114,17 +124,52 @@ fun SimulationScreen(
                             onAction = onAction,
                             onFinishClick = onFinishClick,
                         )
+                        is DensityState -> DensityContent(
+                            state = sim,
+                            onAction = onAction,
+                            onFinishClick = onFinishClick,
+                        )
+                        is StatesOfMatterState -> StatesOfMatterContent(
+                            state = sim,
+                            onAction = onAction,
+                            onFinishClick = onFinishClick,
+                        )
+                        is BallisticsState -> BallisticsContent(
+                            state = sim,
+                            onAction = onAction,
+                            onFinishClick = onFinishClick,
+                        )
+                        is MissileInterceptState -> MissileInterceptContent(
+                            state = sim,
+                            onAction = onAction,
+                            onFinishClick = onFinishClick,
+                        )
+                        is InclinedPlaneState -> InclinedPlaneContent(
+                            state = sim,
+                            onAction = onAction,
+                            onFinishClick = onFinishClick,
+                        )
                     }
                     state.evaluation?.let { eval ->
                         val resetAction: LabAction = when (state.simulation) {
                             is TitrationState -> TitrationAction.Reset
                             is OhmsLawState -> OhmsLawAction.Reset
                             is ReactionRateState -> ReactionRateAction.Reset
+                            is DensityState -> DensityAction.Reset
+                            is StatesOfMatterState -> StatesOfMatterAction.Reset
+                            is BallisticsState -> BallisticsAction.Reset
+                            is MissileInterceptState -> MissileInterceptAction.Reset
+                            is InclinedPlaneState -> InclinedPlaneAction.Reset
                         }
                         val dialogTitle = when (state.simulation) {
                             is TitrationState -> "Titration Completed"
                             is OhmsLawState -> "Ohm's Law Completed"
                             is ReactionRateState -> "Reaction Rate Completed"
+                            is DensityState -> "Density & Buoyancy Completed"
+                            is StatesOfMatterState -> "States of Matter Completed"
+                            is BallisticsState -> "Exterior Ballistics Completed"
+                            is MissileInterceptState -> "Missile Intercept Completed"
+                            is InclinedPlaneState -> "Inclined Plane Completed"
                         }
                         CompletionSummaryDialog(
                             title = dialogTitle,

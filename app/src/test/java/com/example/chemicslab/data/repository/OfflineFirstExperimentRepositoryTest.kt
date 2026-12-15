@@ -3,6 +3,8 @@ package com.example.chemicslab.data.repository
 import com.example.chemicslab.data.local.ExperimentDao
 import com.example.chemicslab.data.local.ExperimentEntity
 import com.example.chemicslab.data.local.SyncStatus
+import com.example.chemicslab.data.local.UserFavoriteDao
+import com.example.chemicslab.data.local.UserFavoriteEntity
 import com.example.chemicslab.data.remote.DataError
 import com.example.chemicslab.data.remote.ExperimentRemoteDataSource
 import com.example.chemicslab.data.remote.dto.ExperimentDto
@@ -30,6 +32,9 @@ class FakeExperimentDao : ExperimentDao {
 
     override suspend fun getById(id: Int): ExperimentEntity? = rows.value[id]
 
+    override suspend fun getByRemoteId(remoteId: String): ExperimentEntity? =
+        rows.value.values.firstOrNull { it.remoteId == remoteId }
+
     override suspend fun getPending(): List<ExperimentEntity> =
         rows.value.values.filter { it.syncStatus == SyncStatus.PENDING }
 
@@ -51,6 +56,10 @@ class FakeExperimentDao : ExperimentDao {
             }
         }
     }
+
+    override suspend fun deleteById(id: Int) {
+        rows.update { it - id }
+    }
 }
 
 class FakeExperimentRemoteDataSource : ExperimentRemoteDataSource {
@@ -66,6 +75,11 @@ class FakeExperimentRemoteDataSource : ExperimentRemoteDataSource {
         if (shouldFail) throw DataError.NoConnection()
         items.removeAll { it.id == item.id }
         items += item
+    }
+
+    override suspend fun deleteExperiment(remoteId: String) {
+        if (shouldFail) throw DataError.NoConnection()
+        items.removeAll { it.id == remoteId }
     }
 }
 
@@ -138,5 +152,53 @@ class OfflineFirstExperimentRepositoryTest {
         assertTrue(syncResult.isSuccess)
         assertEquals(SyncStatus.SYNCED, dao.getById(3)?.syncStatus)
         assertEquals(1, remote.items.size)
+    }
+
+    @Test
+    fun `deleteExperiment removes row locally and remotely`() = runTest {
+        repository.addExperiment(sampleExperiment(id = 5))
+        assertEquals(1, remote.items.size)
+
+        repository.deleteExperiment(id = 5)
+
+        assertEquals(null, dao.getById(5))
+        assertEquals(0, remote.items.size)
+    }
+
+    @Test
+    fun `user-created experiments and favorites are isolated per account`() = runTest {
+        val activeUser = MutableStateFlow<String?>("user-a")
+        val fakeFavDao = object : UserFavoriteDao {
+            private val favs = MutableStateFlow<Set<Pair<String, Int>>>(emptySet())
+            override fun observeFavoriteIds(userId: String): Flow<List<Int>> =
+                favs.map { set -> set.filter { it.first == userId }.map { it.second } }
+            override suspend fun addFavorite(entity: UserFavoriteEntity) {
+                favs.update { it + (entity.userId to entity.experimentId) }
+            }
+            override suspend fun removeFavorite(userId: String, experimentId: Int) {
+                favs.update { it - (userId to experimentId) }
+            }
+        }
+        val scopedRepo = OfflineFirstExperimentRepository(
+            dao = dao,
+            remote = remote,
+            scheduleSync = {},
+            clock = { 2_000L },
+            observeCurrentUserId = activeUser,
+            getCurrentUserId = { activeUser.value },
+            favoriteDao = fakeFavDao,
+        )
+
+        // User A creates a custom experiment and favorites it
+        scopedRepo.addExperiment(sampleExperiment(id = 101))
+        scopedRepo.setFavorite(101, true)
+        val userAItems = scopedRepo.observeExperiments().first()
+        assertEquals(1, userAItems.size)
+        assertTrue(userAItems.first().isFavorite)
+
+        // Switch to User B -> User A's custom experiment is NOT visible
+        activeUser.value = "user-b"
+        val userBItems = scopedRepo.observeExperiments().first()
+        assertEquals(0, userBItems.size)
     }
 }

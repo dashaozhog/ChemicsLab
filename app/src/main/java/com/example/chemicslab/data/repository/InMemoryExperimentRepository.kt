@@ -38,4 +38,8 @@ class InMemoryExperimentRepository(
             list.map { if (it.id == id) it.copy(isFavorite = favorite) else it }
         }
     }
+
+    override suspend fun deleteExperiment(id: Int) {
+        items.update { list -> list.filterNot { it.id == id } }
+    }
 }

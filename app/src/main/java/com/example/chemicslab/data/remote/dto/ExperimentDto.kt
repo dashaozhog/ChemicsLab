@@ -19,4 +19,5 @@ data class ExperimentDto(
     val description: String? = null,
     @SerialName("safety_note") val safetyNote: String? = null,
     @SerialName("is_published") val isPublished: Boolean? = null,
+    @SerialName("updated_at") val updatedAt: String? = null,
 )

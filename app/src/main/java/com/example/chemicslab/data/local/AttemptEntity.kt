@@ -19,6 +19,7 @@ data class MeasurementDto(
 @Entity(tableName = "attempts")
 data class AttemptEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    val userId: String = "",
     val experimentId: Int,
     val experimentTitle: String,
     val score: Int,
@@ -53,7 +54,7 @@ data class AttemptEntity(
     }
 
     companion object {
-        fun fromDomain(attempt: ExperimentAttempt): AttemptEntity {
+        fun fromDomain(attempt: ExperimentAttempt, userId: String = ""): AttemptEntity {
             val encoded = Json.encodeToString(
                 attempt.measurements.map {
                     MeasurementDto(it.stepIndex, it.label, it.xValue, it.yValue)
@@ -61,6 +62,7 @@ data class AttemptEntity(
             )
             return AttemptEntity(
                 id = attempt.id,
+                userId = userId,
                 experimentId = attempt.experimentId,
                 experimentTitle = attempt.experimentTitle,
                 score = attempt.score,

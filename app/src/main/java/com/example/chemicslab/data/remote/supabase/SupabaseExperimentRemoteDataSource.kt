@@ -23,6 +23,14 @@ class SupabaseExperimentRemoteDataSource(
         mapSupabase { client.from("experiments").upsert(item) }
     }
 
+    override suspend fun deleteExperiment(remoteId: String) {
+        mapSupabase {
+            client.from("experiments").delete {
+                filter { eq("id", remoteId) }
+            }
+        }
+    }
+
     private suspend fun <T> mapSupabase(block: suspend () -> T): T = try {
         block()
     } catch (e: UnauthorizedRestException) {
