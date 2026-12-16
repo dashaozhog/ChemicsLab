@@ -4,7 +4,9 @@ import android.content.Context
 import androidx.room.Room
 import com.example.chemicslab.BuildConfig
 import com.example.chemicslab.data.local.AppDatabase
+import com.example.chemicslab.data.remote.ClassAndUserRemoteDataSource
 import com.example.chemicslab.data.remote.ExperimentRemoteDataSource
+import com.example.chemicslab.data.remote.supabase.SupabaseClassAndUserRemoteDataSource
 import com.example.chemicslab.data.remote.supabase.SupabaseExperimentRemoteDataSource
 import com.example.chemicslab.data.repository.OfflineFirstExperimentRepository
 import com.example.chemicslab.data.repository.RoomAttemptRepository
@@ -64,19 +66,29 @@ class AppContainer(context: Context) {
             .build()
     }
 
+    private val supabaseClient by lazy {
+        createSupabaseClient(
+            supabaseUrl = BuildConfig.SUPABASE_URL,
+            supabaseKey = BuildConfig.SUPABASE_ANON_KEY,
+        ) {
+            defaultSerializer = KotlinXSerializer(json)
+            install(Postgrest)
+        }
+    }
+
     private fun createRemoteDataSource(): ExperimentRemoteDataSource =
-        SupabaseExperimentRemoteDataSource(
-            createSupabaseClient(
-                supabaseUrl = BuildConfig.SUPABASE_URL,
-                supabaseKey = BuildConfig.SUPABASE_ANON_KEY,
-            ) {
-                defaultSerializer = KotlinXSerializer(json)
-                install(Postgrest)
-            }
-        )
+        SupabaseExperimentRemoteDataSource(supabaseClient)
+
+    private val classAndUserRemoteDataSource: ClassAndUserRemoteDataSource by lazy {
+        SupabaseClassAndUserRemoteDataSource(supabaseClient)
+    }
 
     private val userRepository: UserRepository by lazy {
-        RoomUserRepository(appContext, database.userDao())
+        RoomUserRepository(
+            context = appContext,
+            userDao = database.userDao(),
+            remote = classAndUserRemoteDataSource,
+        )
     }
 
     private val currentUserIdFlow by lazy {
@@ -106,7 +118,11 @@ class AppContainer(context: Context) {
     }
 
     private val classRepository: ClassRepository by lazy {
-        RoomClassRepository(database.classDao())
+        RoomClassRepository(
+            classDao = database.classDao(),
+            userDao = database.userDao(),
+            remote = classAndUserRemoteDataSource,
+        )
     }
 
     val titrationEngine: TitrationEngine by lazy { TitrationEngine() }

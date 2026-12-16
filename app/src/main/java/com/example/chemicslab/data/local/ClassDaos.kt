@@ -20,6 +20,12 @@ interface UserDao {
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(user: UserEntity)
+
+    @Upsert
+    suspend fun upsert(user: UserEntity)
+
+    @Upsert
+    suspend fun upsertAll(users: List<UserEntity>)
 }
 
 @Dao
@@ -82,11 +88,23 @@ interface ClassDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertClass(entity: ClassEntity)
 
+    @Upsert
+    suspend fun upsertClasses(entities: List<ClassEntity>)
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertMembership(entity: ClassMembershipEntity)
 
+    @Upsert
+    suspend fun upsertMemberships(entities: List<ClassMembershipEntity>)
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertTask(entity: ClassTaskEntity)
+
+    @Upsert
+    suspend fun upsertTasks(entities: List<ClassTaskEntity>)
+
+    @Upsert
+    suspend fun upsertCompletions(entities: List<TaskCompletionEntity>)
 
     @Query("SELECT * FROM class_tasks WHERE id = :taskId LIMIT 1")
     suspend fun getTaskById(taskId: String): ClassTaskEntity?

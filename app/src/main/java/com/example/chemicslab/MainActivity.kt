@@ -12,7 +12,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            // To check Dynamic Color on Android 12+: VirtualLabTheme(dynamicColor = true)
             ChemicsLabTheme {
                 AppNavigation()
             }
